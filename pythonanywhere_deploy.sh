@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
 set -e
+
+APP_DIR="bookstore_pa"
+REPO="$(git remote get-url origin 2>/dev/null || echo 'COLOQUE_AQUI_SUA_URL_GIT')"
+
 cd ~
-rm -rf ~/bookstore_pa
-git clone https://github.com/MrPantufa/projeto_bookstore_deploy. ~/bookstore_pa
-cd ~/bookstore_pa
-python3.12 -m venv venv
+rm -rf "$APP_DIR"
+git clone --depth 1 "$REPO" "$APP_DIR"
+cd "$APP_DIR"
+
+python3.10 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
+
 python manage.py migrate
 python manage.py collectstatic --noinput
-echo "OK. Agora volte na aba Web do PythonAnywhere e clique em Reload."
+
+echo
+echo "OK! Volte na aba Web do PythonAnywhere e clique em RELOAD."
+echo "URL: https://MrPantufa.pythonanywhere.com/"
