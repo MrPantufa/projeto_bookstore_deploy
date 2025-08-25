@@ -103,3 +103,7 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # ----- end overrides -----
+# ----- PythonAnywhere host (opcional) -----
+pa_host = os.getenv("PA_HOST", "")
+if pa_host and pa_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(pa_host)

@@ -1,0 +1,5 @@
+﻿No PythonAnywhere (aba Web > Environment variables), adicione:
+  SECRET_KEY   = (gere uma string aleatória grande)
+  DEBUG        = False
+  PA_HOST      = MrPantufa.pythonanywhere.com
+Depois clique em Reload.
