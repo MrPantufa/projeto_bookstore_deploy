@@ -107,3 +107,34 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 pa_host = os.getenv("PA_HOST", "")
 if pa_host and pa_host not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(pa_host)
+# --- DRF defaults (pagination/token) ---
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 5,
+}
+# ----- PythonAnywhere / produção -----
+import os
+
+# DEBUG controlado por env (padrão False)
+try:
+    DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+except Exception:
+    DEBUG = False
+
+# SECRET_KEY vindo do env (mantém fallback do settings)
+try:
+    SECRET_KEY = os.getenv("SECRET_KEY", SECRET_KEY)
+except Exception:
+    pass
+
+# Aceitar host do PythonAnywhere via env (PA_HOST)
+try:
+    pa_host = os.getenv("PA_HOST", "")
+    if pa_host and pa_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(pa_host)
+except Exception:
+    pass
+# ----- fim -----
